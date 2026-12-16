@@ -1,0 +1,861 @@
+════════════════════════════════════════════════════════════════════════
+              MATH BATTLEGROUNDS  —  ART MANIFEST  v5.0
+                     THE COMPLETE HAND-DRAWN LIST
+════════════════════════════════════════════════════════════════════════
+  You are drawing this yourself. This document is written for a human
+  artist, not a prompt generator: every entry carries the exact pixel
+  size, the anchor the engine uses, what must stay readable, and a
+  one-line design brief.
+
+  SECTION 0  TECHNICAL LAW        — read once, applies to everything
+  SECTION 1  ENTITIES             — 73 sprite sets
+  SECTION 2  BACKGROUNDS          — 48
+  SECTION 3  PREVIEWS             — 48
+  SECTION 4  PORTRAIT / LOGO / FX — 3
+  SECTION 5  GEAR & POTION ICONS  — 154
+  SECTION 6  MATERIAL ICONS       — 56
+  SECTION 7  BUTTONS              — 24
+  SECTION 8  ANIMATION SPEC
+  SECTION 9  MINIMUM VIABLE PATH  — read this before you start
+════════════════════════════════════════════════════════════════════════
+
+
+████████████████████████████████████████████████████████████████████████
+  SECTION 0  —  TECHNICAL LAW
+████████████████████████████████████████████████████████████████████████
+
+0.1  FILE RULES
+────────────────────────────────────────────────────────────────────────
+  name_0.png, name_1.png, ...   plays as an animation, in order
+  name.png                      static, equally valid
+  file absent                   the engine draws a labelled placeholder
+
+  PNG only. Transparent alpha for everything EXCEPT backgrounds and
+  previews, which are full-bleed opaque. Hard alpha edges — the engine
+  does its own smoothing when it scales.
+
+0.2  SIZES ARE EXACT
+────────────────────────────────────────────────────────────────────────
+  Every size in this document is the size the engine scales TO. Draw
+  at 2x or 4x and downscale with a smooth filter. Never draw at final
+  size, especially for the 52x52 icons.
+
+0.3  BATTLE SCREEN GEOMETRY  (1120 x 640)
+────────────────────────────────────────────────────────────────────────
+  Enemy, one      centred at (822, 190), full scale
+  Enemy, two      centred at (712, 190) and (936, 190), drawn at 80%
+  Player          blitted at (150, 250), size 170 x 195
+  Player anchor   beams originate at (252, 330) — the chest
+  Nameplate       58px tall, centred at (enemy_x, 56) — ABOVE the sprite
+  Question box    y = 316 to 530, full width inset 70px
+  Action buttons  y = 562 to 616
+
+  CONSEQUENCES FOR YOU:
+    * A sprite taller than ~250px will reach the question box. Keep
+      visual mass in the upper two thirds.
+    * The nameplate sits on top of the sprite's head area. Do not put
+      critical detail in the top 40px of a tall sprite.
+    * Enemies face LEFT. The player faces AWAY, up and to the right.
+
+0.4  LIGHTING CONTRACT
+────────────────────────────────────────────────────────────────────────
+  Key light from the upper LEFT on every entity and every icon, so
+  nothing looks lit from the wrong side when they share a screen.
+  Backgrounds may use upper-left or upper-right, chosen per location.
+  Never light from directly overhead.
+  Do NOT bake a ground shadow into any sprite. The engine owns that.
+
+0.5  PALETTE CONTRACT
+────────────────────────────────────────────────────────────────────────
+  Global anchor    Clean white, school-uniform blue, bright cyan, soft pink, and slate navy (Might vary by region)
+  Player           white and light blue
+  Player beams     bright cyan   (96, 236, 255)
+  Enemy beams      bright red    (255, 72, 88)
+  Healing          light green
+  Danger           red, yellow, black
+  Time             pale ice blue and deep navy
+  RARITY BORDERS   the engine draws these, do not paint them in:
+      1 star  grey        (150, 158, 178)
+      2 star  light blue  (110, 200, 255)
+      3 star  violet      (168, 140, 255)
+      4 star  gold        (255, 176,  84)
+      SPECIAL prismatic   (255, 110, 140)
+
+0.6  THE TEXT RULE  —  ABSOLUTE
+────────────────────────────────────────────────────────────────────────
+  No readable words anywhere in any asset. Mathematical symbols are
+  allowed only as ISOLATED SINGLE GLYPHS — one operator, one bracket,
+  one numeral, one greek letter. Never a string, never an equation.
+  Signage in city backgrounds must be abstract glowing colour shapes.
+  The ONE exception is logo.png.
+
+0.7  READABILITY TEST
+────────────────────────────────────────────────────────────────────────
+  Before you call any asset finished:
+    ENTITY   fill it black. Is the silhouette still identifiable?
+    ICON     view it at 52x52. Can you name it in under a second?
+    BG       squint. Is the lower third and the exact centre quiet?
+    BUTTON   is the middle 80% calm enough for a label on top?
+
+
+████████████████████████████████████████████████████████████████████████
+SECTION 1 — ENTITIES 73 sprite sets assets/entities/
+████████████████████████████████████████████████████████████████████████
+Filename pattern: <id>_idle_0.png ... (or <id>_idle.png static)
+Player is <id> = player. Everything else uses the ids below.
+
+ACT I — stages 1-13
+────────────────────────────────────────────────────────────────────
+player 170x195
+slime_pi 170x150
+abacus_bat 180x150
+calc_slime 150x140
+glyph_hound 190x160
+prime_wisp 150x175
+
+sum_serpent 220x160
+
+sequent 190x190
+echo_wraith 170x200
+mirror_shade 185x195
+golem_x 210x210
+twin_root 230x190
+matrix_weaver 225x215
+quartz_sentry 215x230
+sophist 195x215
+paradox 225x225
+chrono_moth 210x180
+mirage_fox 215x180
+equilibrium 250x250 BOSS.
+archon 250x250 BOSS.
+null 270x270 BOSS.
+
+ACT II — Mt. Riemann, stages 14-15
+────────────────────────────────────────────────────────────────────
+illusory_goat 200x185
+complex_bird 215x180
+ice_spirit 200x225
+
+ACT III — Ancient City, stages 16-22
+────────────────────────────────────────────────────────────────────
+circ_slime 185x165
+ellip_slime 200x165
+para_slime 195x180
+hyper_slime 230x175
+div_chloro 205x215
+synth_gymno 215x220
+sand_eagle 235x195
+sand_worm 250x190
+boole_pede 245x180
+forall 200x215 PAIR.
+forsome 200x215 PAIR.
+rune_cat 205x185
+
+ACT IV — Temple of Set, stages 23-25
+────────────────────────────────────────────────────────────────────
+getter 205x215 PAIR.
+setter 205x215 PAIR.
+set_guard 235x240
+set_fury 285x285 BOSS.
+
+ACT V — Glass, Silence, Colour, stages 26-31
+────────────────────────────────────────────────────────────────────
+ghost_bird 215x190
+phantom_human 210x230
+achro_human 215x235
+void_scallop 200x185
+void_worm 290x290 BOSS.
+light_stinger 215x185
+geo_small 200x200
+geo_large 270x270
+
+ACT VI — Caves and Deep Time, stages 32-34
+────────────────────────────────────────────────────────────────────
+cave_dweller 225x225 SOLO ENCOUNTER
+tyranno 275x250
+brachio 290x275
+nautilus 225x215
+coelacanth 240x200
+
+ACT VII — The Seas, stages 35-42
+────────────────────────────────────────────────────────────────────
+tribal_person 205x225
+tribal_phil 210x230
+log_gar 255x190
+seawise_hunter 215x230
+temple_guard 245x250
+small_levi 280x245
+abyss_levi 290x290 BOSS.
+transformer 260x260
+vector_creature 265x235
+
+ACT VIII-IX — The Coast, stages 43-47
+────────────────────────────────────────────────────────────────────
+beach_jelly 205x225
+beach_sala 230x195
+petty_thief 200x225
+troublemaker 205x230
+street_thug 215x235
+street_gangster 225x245
+covert_ops 215x240
+party_tryhard 210x240
+blackjack_table 275x210 WIDE.
+casino_cheater 225x245
+game_console 240x190
+
+
+████████████████████████████████████████████████████████████████████████
+  SECTION 2  —  BACKGROUNDS     48 files  ·  1120 x 640  ·  OPAQUE
+████████████████████████████████████████████████████████████████████████
+  COMPOSITION LAW FOR ALL 48:
+    * eye-level camera, tilted slightly down, fixed battlefield view
+    * a believable ground plane in the lower portion
+    * horizon slightly above vertical centre
+    * THREE depth layers: framing silhouettes at the far left and right
+      edges only, mid-ground subject and ground, soft far atmosphere
+    * the LOWER THIRD and the EXACT CENTRE must be low-contrast and
+      uncluttered — UI is drawn there
+    * put visual interest in the upper left and upper right thirds
+    * never crowded; open space is correct
+    * include drifting ambient elements that could plausibly animate
+
+  ACT I
+    bg_grove            Sunlit grove, translucent geometric leaves, mossy
+                        clearing, warm filtered light, cyan motes.
+    bg_belfry           Bell-tower interior lined with enormous vertical
+                        abacus frames. Lantern warmth, deep blue shadow.
+    bg_warrens          Low tunnels scratched with countless tally marks,
+                        scattered cyan glow-nodes, many small openings.
+    bg_hollow           Rocky hollow open to twilight, walls studded with
+                        unbreakable crystal shards, a still reflecting pool.
+    bg_spiral           Vast ascending stair through open air, each step
+                        slightly larger, floating cyan lanterns, haze above.
+    bg_towncenter       Bright plaza, warm stucco, cyan-tiled roofs, market
+                        awnings, luminous geometric fountain, lantern strings.
+    bg_townmarket       Covered market street, striped awnings, brass lamps,
+                        mirrors and basins catching warm light everywhere.
+    bg_citygate         Twin-arched gate of pale stone, huge root-carved
+                        doors standing open, watchtowers, city haze beyond.
+    bg_vault            Sealed vault chamber; walls, floor and ceiling a 3D
+                        lattice of luminous rails and pale stone.
+    bg_court            Marble amphitheatre court, tiered seating, columns,
+                        raised speaking floor, cool overcast light.
+    bg_dunes            Rolling golden dunes, a shimmering translucent
+                        mirage-city hovering above the horizon, heat haze.
+    bg_athenaeum        BOSS. Colossal circular library-temple, tier upon
+                        tier rising into a geometric glass dome, great
+                        dramatic light shafts. More vertical than usual.
+    bg_void             BOSS. Boundless dark navy, one vast circle of
+                        absence rimmed in thin brilliant light, far stars,
+                        a faint luminous plane as ground.
+
+  ACT II
+    bg_riemann_base     Rocky lower slopes, geometric pines, switchback
+                        trail, peak lost in cloud. Crisp cold morning.
+    bg_riemann_summit   Windswept summit above cloud where the SKY visibly
+                        folds into overlapping translucent sheets.
+
+  ACT III
+    bg_ruins_boreal     Frozen colonnades under snow, frost-rimed arches,
+                        pale aurora above.
+    bg_ruins_temperate  Meadow-reclaimed ruins, sun on toppled columns,
+                        birds. The warmest, friendliest ruin.
+    bg_ruins_jungle     Stone terraces swallowed by luminous teal jungle,
+                        enormous glowing leaves, thick green light shafts.
+    bg_ruins_desert     Sun-blasted ruins half-buried in sand, long hard
+                        shadows, cloudless white-hot sky, ground shimmer.
+    bg_outskirts        The city grid dissolving into wild scrubland. Half
+                        a street, then nothing. Dusk. Liminal.
+    bg_sector37         Derelict railway platform, curved concrete canopy,
+                        departure boards as BLANK glowing rectangles, rusted
+                        track into a tunnel. Cold fluorescent cyan.
+    bg_sector42         Terminus: buffer stops, dead-end wall, one flickering
+                        light, tracks that simply stop. Deeper shadow.
+
+  ACT IV
+    bg_set_entrance     Desert temple portico, huge doors ajar with cyan
+                        light spilling out, carved guardian reliefs, dusk.
+    bg_set_halls        Intersecting corridors that visibly cross, merge and
+                        branch, floating orbs at each junction.
+    bg_set_grand        BOSS. Domed hall filled with thousands of tiny orbs
+                        orbiting a central dais, one blazing oculus shaft.
+
+  ACT V
+    bg_glasswood        Forest of clear refracting glass trees on pale sand,
+                        low sun split into soft prismatic bands.
+    bg_soundless        Immense flat pale plain, featureless sky, absolutely
+                        still, one distant lone tree. Uncanny, not scary.
+    bg_achroplains      Rolling plains where colour visibly drains toward the
+                        horizon — muted blue foreground to pure white far.
+    bg_parthenon        BOSS. Classical white temple alone on a plateau,
+                        single monochrome value range, dramatic raking
+                        sidelight carving deep shadow between columns.
+    bg_distortfield     Open field where light arrives curved, refracted and
+                        delayed, splitting into prismatic ribbons midair.
+    bg_constructs       Plain dominated by titanic geometric structures —
+                        floating polyhedra, impossible arches, light
+                        scaffolds — standing in silent formation.
+
+  ACT VI
+    bg_glowcave         Cavern lit entirely from within by luminous blue
+                        mineral veins and glow-crystals, still mirror pool,
+                        warm amber pockets among the blue.
+    bg_fossiljungle     Dense prehistoric jungle, enormous ferns and cycads,
+                        thick humid green light, vast shapes in far mist.
+    bg_prehistoric      Ancient shoreline at low tide, huge pale sky, spiral
+                        shells and tide pools on dark wet sand, low sun.
+
+  ACT VII
+    bg_marchinbar       Steep green islands ringed by turquoise shallows,
+                        stilt platforms, woven sails, bright tropical light.
+    bg_calmsea          Vast perfectly flat sea at golden hour, water like
+                        glass, one long sun-path to the horizon.
+    bg_usea_entrance    Undersea temple doorway, great lintel half-buried in
+                        sand, green-blue sun shafts from far above.
+    bg_usea_waterways   Flooded channels in precise parallel lines, deep blue
+                        water, luminous algae edges, arches into darkness.
+    bg_usea_grand       BOSS. Enormous flooded amphitheatre under deep ocean,
+                        tiers vanishing into blue dark, one oculus shaft.
+    bg_distortsea       Open sea where each wave is visibly a transformation
+                        of the last — rotated, sheared, scaled. Silver light.
+    bg_trinity          Three small green islands in a triangle, joined by
+                        faint luminous arcs across the gaps. Bright noon.
+    bg_trinityseaside   Wide quiet beach at eternal golden hour, repeating
+                        surf, wet sand mirroring sky, long soft shadows.
+
+  ACT VIII-IX
+    bg_beachmarket      Bustling boardwalk, striped canopies, paper lanterns,
+                        crates of bright goods, palms, sea between stalls.
+    bg_seasidecity      Modern coastal street at dusk. ALL signage must be
+                        abstract glowing colour shapes — never lettering.
+                        Wet asphalt reflections, palms, distant tower lights.
+    bg_seasidemall      Bright four-storey glass-roofed atrium, glowing
+                        balcony rails, escalators, planters, airy and clean.
+    bg_gamebar          Cosy hotel game bar in the evening, low amber light,
+                        polished counter, booths, shelves of BLANK-covered
+                        game boxes, a glowing abstract screen wall.
+    bg_gamebar_night    The same bar late and empty: counter dimmed, one warm
+                        lamp over one booth, the arcade console glowing in
+                        the corner, deep blue shadow elsewhere.
+                        >>> ALSO the practice-screen header. Extra care.
+    bg_casino           Bright playful hall of chance: enormous transparent
+                        polyhedral dice rotating in midair, giant spinning
+                        probability wheels of light, tall glass tubes of
+                        drifting coloured spheres. Cyan and gold, festive
+                        and mathematical. Keep it all-ages.
+
+
+████████████████████████████████████████████████████████████████████████
+  SECTION 3  —  PREVIEWS     48 files  ·  610 x 214  ·  OPAQUE
+████████████████████████████████████████████████████████████████████████
+  Same 48 location ids as Section 2 but WITHOUT the bg_ prefix:
+      grove.png  belfry.png  warrens.png  hollow.png  spiral.png
+      towncenter.png  townmarket.png  citygate.png  vault.png
+      court.png  dunes.png  athenaeum.png  void.png
+      riemann_base.png  riemann_summit.png  ruins_boreal.png
+      ruins_temperate.png  ruins_jungle.png  ruins_desert.png
+      outskirts.png  sector37.png  sector42.png
+      set_entrance.png  set_halls.png  set_grand.png
+      glasswood.png  soundless.png  achroplains.png  parthenon.png
+      distortfield.png  constructs.png  glowcave.png
+      fossiljungle.png  prehistoric.png  marchinbar.png  calmsea.png
+      usea_entrance.png  usea_waterways.png  usea_grand.png
+      distortsea.png  trinity.png  trinityseaside.png
+      beachmarket.png  seasidecity.png  seasidemall.png
+      gamebar.png  gamebar_night.png  casino.png
+
+  BRIEF: the SAME location, seen from an elevated three-quarter vantage
+  that surveys the whole region. Show the landmark silhouette and the
+  overall shape of the place, which the ground-level battle view cannot.
+  Keep the identical palette, lighting direction and architecture so the
+  two read unmistakably as one location. No characters, no creatures.
+  Keep the centre band calm — a title may sit over it.
+
+
+████████████████████████████████████████████████████████████████████████
+  SECTION 4  —  PORTRAIT, LOGO, FX
+████████████████████████████████████████████████████████████████████████
+  assets/portraits/
+    mascot_idle_*.png   638 x 470   Waist-up three-quarter portrait of the
+                        friendly guide. Late teens, warm confident smile,
+                        facing slightly left, looking at the viewer. White
+                        and cobalt academy uniform, cyan trim, small
+                        geometric badge. One hand raised in invitation with
+                        a single luminous glyph above the palm. Soft
+                        out-of-focus wireframe geometry behind.
+                        This fills the right half of the main menu and is
+                        the first thing anyone sees. Make it your best work.
+
+  assets/specialui/
+    logo.png            400 x 116   THE ONLY ASSET ALLOWED TO CONTAIN TEXT.
+                        Reads exactly MATH BATTLEGROUNDS on two lines,
+                        MATH smaller on top. Bold geometric sans, deep navy
+                        letters with a bright cyan luminous edge, a thin
+                        cyan underline sweep, one small geometric glyph mark
+                        to the left. No tagline, no subtitle.
+
+  assets/fx/
+    impact_*.png        220 x 220   Non-looping hit burst, 4-6 frames.
+                        Radiating cyan and white light shards from a centre
+                        point, ringed by a thin geometric polygon breaking
+                        apart, a few sharp triangular fragments flying out.
+                        Crisp, precise, ORDERLY — this is what a correct
+                        answer looks like. Draw the sequence tight-and-bright
+                        through to wide-and-faint.
+                        NOTE: attack beams are already procedural. You do
+                        NOT need to draw those.
+
+
+████████████████████████████████████████████████████████████████████████
+  SECTION 5  —  GEAR & POTION ICONS     154 files  ·  52 x 52
+████████████████████████████████████████████████████████████████████████
+  assets/items/<id>.png     Transparent. Locked three-quarter view from
+  slightly above, ~30 degrees, IDENTICAL for every icon. Weapons point
+  diagonally, tip upper right, grip lower left. Garments neatly displayed
+  and gently three-dimensional, never worn by a figure.
+
+  52x52 CONSTRAINT: bold chunky silhouette, large simple masses, strong
+  internal value contrast, no more than four primary colours. No hairline
+  detail, no filigree, no engraving, no tiny gems, no thin chains. Include
+  your own soft magical glow hugging the contour and a crisp specular
+  highlight. The engine draws the rarity border — keep the outer edge clean.
+
+  WEAPONS  (42)
+    pencil  massproduced  compass  ruler  protractor  leadpipe
+    complexian  winterstick  abacus  sandbat  blackbox  setcircle
+    setsquare  foldset  set3d  sliderule  glasscannon  taker
+    clamsword  voidmand  cosmicmand  beamcannon  geoconstruct
+    tyrannoteeth  nautilusshell  quill  tribalspear  fishspear
+    kelpcleaner  vortexcannon  scourge  invisiblehand  dimgripper
+    trinitite_pistol  common_revolver  machined_smg  grainshot
+    joystick  assault_rifle  axiomedge  polyblade  polished_ar
+
+  GEAR  (46)
+    hoodie  leathersheets  labcoat  slimegel  aegis  gatekeeper
+    glassysheet  lattice  proofmail  mantle  miragement  nullweave
+    complexveil  ancientplumber  ancientengineer  railworker
+    railofficer  sandcamo  setdevotee  setguardian  brilliantset
+    ghostlyveil  colorlesssheets  voidscale  cosmicscales  glimmering
+    isostone  calciumplate  dragonbone  tribalgarment  tropicalsuit
+    seafarer  seahunter  levifollower  smallleviscale  leviscale
+    transformcloak  illudinggear  trinityswim  trinitycoast
+    casual1  casual2  hotelpersonnel  probcloak  fineblacksuit
+    cleanwhiteshirt
+
+  ACCESSORIES  (53)
+    grasscharm  sandcharm  clover  paperprimes  focuslens  comboband
+    seal  goldenconch  steadyhand  athenalocket  zetakey  phoenix
+    ancientcalc  ancientdigicalc  sandpaper  railmanual  setnecklace
+    setearrings  cantorrelic  prism  liquidglass  colorlessgem
+    ghastlystaff  voidessence  cosmiceye  trappedlight  cuboctahedron
+    timetraveler  dinoteeth  ancientdna  tribalemblem  markedpenny
+    shipbottle  seaprism  levianchor  shiftingblob  trinitite
+    islandrecollect  beachday  beachnight  strongerpassport
+    chromiumdebit  goldencredit  pinball  finedice  iridiumace
+    mindlens  tomecharm  zeroring  superalloyjoker  shootingstar
+    eyeofhorus  firstone
+
+  CONSUMABLES  (13)
+    elixir_s  elixir_l  elixir_x  hourglass  chalk  eraser  ward
+    adrenaline  clarity  tonic_atk  tonic_time  luckycoin  tonic_drop
+
+  NOTES ON SPECIFIC ITEMS
+    pencil / hoodie   the starting kit. SLIGHTLY worn only — chipped
+                      paint, a frayed drawstring. Humble, not ruined.
+    axiomedge         a blade that is a single plane of pure light with a
+                      minimal dark geometric hilt. Restrained mythic.
+    polyblade         opalescent alloy shifting through every hue, faceted
+                      prismatic guard. The best-looking weapon in the game.
+    the six firearms  ordinary fictional RPG guns, clean sci-fi industrial
+                      design, cyan energy accents. Nothing real-world.
+    eyeofhorus        the attack-oriented endgame piece. Ornate gold frame,
+                      a lens focusing a visible converging pattern of light.
+    firstone          the balanced endgame piece. It should look older and
+                      more important than anything else in the game.
+    shootingstar      gold/xp/drop endgame earrings. A pair, luminous,
+                      trailing a small light-arc.
+
+
+████████████████████████████████████████████████████████████████████████
+  SECTION 6  —  MATERIAL ICONS     56 files  ·  52 x 52
+████████████████████████████████████████████████████████████████████████
+  Same folder, same rules as Section 5.
+
+  METHOD THAT SAVES YOU DAYS: draw the TIER 4 intact version first, then
+  produce tiers 3, 2 and 1 as progressive damage states of the same
+  silhouette. Same angle, same palette, same lighting.
+      TIER 4  pristine, full glow
+      TIER 3  scratched, chipped, worn, glow slightly dimmed
+      TIER 2  clearly broken, about half remaining, rough fracture edge
+      TIER 1  a single small fragment, barely recognisable, faintest glow
+
+  Marine Penny        penny_1  penny_2  penny_3  penny_4
+      Ancient copper coin, blank face with a simple embossed geometric
+      device, faint sea-green patina. No lettering, no portrait.
+  Marchinbar Coin     march_1  march_2  march_3  march_4
+      Heavy pale alloy coin that shifts hue at the edges, thick rim.
+  Antikythera         anti_1   anti_2   anti_3   anti_4
+      Interlocking bronze toothed wheels in a round frame, amber glow
+      at the meshing points.
+  Principia           prin_1   prin_2   prin_3   prin_4
+      Leather-bound tome, gilt page edges, raised spine bands, blank
+      gold device on the cover.
+  Probability         prob_1   prob_2   prob_3   prob_4
+      Multifaceted crystal holding a suspended cloud of tiny lights.
+  Transformation      vec_1    vec_2    vec_3    vec_4
+      Luminous arrows radiating along many axes from a bright origin
+      inside a delicate silver armature.
+  Achromium           ach_1    ach_2    ach_3    ach_4
+      Ingot of absolutely colourless metal. Pure neutral grey, mirror
+      highlights, no hue anywhere.
+  Chromatics          chr_1    chr_2    chr_3    chr_4
+      Bar of compressed colour, intense prismatic light from the seams.
+  Winnipesaukee       win_1    win_2    win_3    win_4
+      Smooth dark basalt river stone covered in shallow carved
+      geometric marks glowing faint cyan.
+  Encapsulated Star   star_1   star_2   star_3   star_4
+      A miniature star in a glass sphere on a small ornate mount.
+  Magical Teachings   mag_1    mag_2    mag_3    mag_4
+      Deep blue leather grimoire, gold corners and clasp, motes rising
+      from the page edges.
+  Nimrud Lens         nim_1    nim_2    nim_3    nim_4
+      Ground oval rock-crystal lens in an ancient bronze mount,
+      focusing a visible bright point.
+
+  SPECIALS  (8, no damage tiers — make each of these individually rich)
+    sp_alloy     Opalescent Polychromatic Superalloy. Fire-opal ingot
+                 shifting through every colour, sharp prismatic edges.
+    sp_state     The Improbable State. An object both solid and not
+                 present — certain edges, an unresolved shimmering
+                 interior. Cool white-violet.
+    sp_volumes   3 Volumes of the Tome of Magic. Three matching blue and
+                 gold tomes bound together with a luminous gold cord.
+    sp_lens      Lens of the Mind. Ornate dark-gold frame; the glass
+                 focuses converging filaments of pale thought-light.
+    sp_helios    Helios Teardrop. A single drop of contained sun, warm
+                 gold, with a soft corona. Still radiating.
+    sp_horus     Inert Eye of Horus. A closed or unlit eye-relic in
+                 stone and gold. Assembled but NOT yet awake — the
+                 design should feel like it is waiting.
+    sp_demonic   Demonic Essence. Compressed appetite in a dark vessel,
+                 leaning toward the viewer. Deep red-violet with a
+                 restless inner motion. Keep it striking, never gory.
+    sp_quint     Quintessence. THE RAREST THING IN THE GAME — 1% from
+                 one enemy. A fifth element that predates the other
+                 four. Make it look older and stranger than anything
+                 else on this list.
+
+
+████████████████████████████████████████████████████████████████████████
+  SECTION 7  —  BUTTONS     24 files  ·  assets/buttons/
+████████████████████████████████████████████████████████████████████████
+  Optional per-state variants for any id:  <id>_hover.png, <id>_press.png
+  Do NOT bake a pressed-down offset into the art — the engine already
+  scales and bounces the plate. Do NOT draw labels — the engine draws
+  live text on top. Keep the middle 80% calm and the outer 3px clean
+  (the selection outline is drawn there).
+
+  THE ONE FILE THAT MATTERS MOST
+    btn_default.png     380 x 50   Every button with no art of its own
+                                   falls back to this. Draw it first.
+
+  STRUCTURAL SHAPES  (5 files reskin the entire game)
+    btn_row.png         412 x 50   every menu list row — the calmest plate
+    btn_tab.png         176 x 44   category tabs, squared left edge
+    btn_card.png        168 x 152  TALL item card. Lighter upper area for
+                                   the icon, calm lower area for the name.
+                                   Keep it neutral so rarity colour reads.
+    btn_action.png      280 x 44   detail-panel confirm-style button
+    btn_choice.png      232 x 56   multiple-choice answer plate
+
+  MAIN MENU  (7)
+    btn_play  btn_inventory  btn_shop  btn_craft  btn_records
+    btn_settings  btn_quit                      all 412 x 50
+
+  NAVIGATION  (3)
+    btn_back    150 x 44   left chevron accent at the left end
+    btn_begin   170 x 44   warm gold, right chevron at the right end
+    btn_stage   418 x 60   taller, more ornate, luminous left bar
+
+  DIFFICULTY  (4)     all 64 x 40, differing only in edge colour
+    btn_diff_easy   green      btn_diff_normal  cyan
+    btn_diff_hard   orange     btn_diff_master  red, strongest glow
+
+  BATTLE  (4)         all 218 x 54
+    btn_attack  gold edge, strike accent
+    btn_items   cyan edge, pouch accent
+    btn_guard   steel-blue edge, shield accent
+    btn_flee    dimmer, cooler, backward chevron
+
+
+████████████████████████████████████████████████████████████████████████
+  SECTION 8  —  ANIMATION SPEC
+████████████████████████████████████████████████████████████████████████
+  The engine is dt-driven and loops any frame count. It already handles
+  the red hurt tint, the screen shake, the fade on defeat, damage popups,
+  the impact overlay and every motion trail. You do NOT draw those.
+
+  RECOMMENDED PER ENTITY  —  9 frames, not 150
+      idle      4 frames, looped at 6 fps
+                a breathing cycle: rise ~2%, hold at full drift, settle
+                ~2% low, return. Trailing elements lag the body.
+      attack    3 frames, played once
+                anticipation (coil back, glow gathering)
+                strike (full extension toward the LEFT, glow maximum)
+                recovery (settling, off-balance, glow fading)
+      hurt      1 frame
+                recoil back and slightly up, head turned away, limbs
+                loose. NO wounds, no blood, no torn clothing — posture
+                and expression only.
+      defeat    1 frame
+                collapsed, slumped or sinking, glow down to a faint
+                ember, trailing elements limp. Spent, not harmed.
+
+  FILE NAMES
+      <id>_idle_0.png   _idle_1.png   _idle_2.png   _idle_3.png
+      <id>_attack_0.png _attack_1.png _attack_2.png
+      <id>_hurt.png
+      <id>_defeat.png
+
+  EVERY FRAME OF A SET MUST SHARE: canvas size, scale, camera angle,
+  facing direction, lighting direction and the body's anchor position.
+  Only the pose changes.
+
+  IF YOU ONLY EVER DRAW ONE FRAME PER ENTITY, make it <id>_idle.png.
+  The game is fully playable that way.
+
+
+████████████████████████████████████████████████████████████████████████
+  SECTION 9  —  TOTALS AND THE MINIMUM VIABLE PATH
+████████████████████████████████████████████████████████████████████████
+
+  GRAND TOTAL
+    Entity sprite sets ........  73
+    Backgrounds ...............  48
+    Previews ..................  48
+    Mascot portrait ...........   1
+    Logo ......................   1
+    Impact FX set .............   1
+    Gear and potion icons ..... 154
+    Material icons ............  56
+    Buttons ...................  24
+    ------------------------------------------------------------
+    DISTINCT ASSETS ........... 406
+    With the 9-frame animation spec, ~1,060 individual files.
+
+  BE HONEST WITH YOURSELF ABOUT THAT NUMBER. Here is the order that
+  gets you to something that looks like a real game fastest.
+
+  TIER 1  —  THE GAME STOPS LOOKING UNFINISHED     14 assets
+    logo.png
+    mascot_idle.png
+    btn_default.png
+    player_idle.png
+    impact_*.png
+    bg_grove.png + grove.png
+    slime_pi_idle.png
+    pencil, hoodie, compass, ruler, elixir_s, elixir_l
+    >>> One playable stage, one menu, one shop row. This is the point
+        where you can show someone.
+
+  TIER 2  —  A COMPLETE FIRST ACT                  ~46 assets
+    The other 12 Act I backgrounds and previews
+    The other 19 Act I enemies
+    >>> Thirteen stages, beginning to Null. A genuine vertical slice.
+
+  TIER 3  —  THE ECONOMY BREATHES                  ~73 assets
+    The 12 material families as tier-4 icons, then their damage states
+    The Act I-relevant gear and potion icons
+    The 5 structural button shapes
+    >>> Shop, inventory and crafting all become real.
+
+  TIER 4  —  THE WORLD                             ~250 assets
+    Acts II-IX, ONE REGION AT A TIME. For each region draw the
+    background, then its preview, then its enemies, then any gear that
+    drops there. Finish the region completely before moving on — a
+    finished region is playable content; a half-finished act is not.
+
+  TIER 5  —  MOTION                                ~650 files
+    Idle, attack, hurt and defeat frames. LAST. Only for entities you
+    have confirmed you are keeping. This is by far the most expensive
+    phase, so spend it once, at the end.
+
+  THREE HABITS THAT WILL SAVE THE PROJECT
+    1. Draw the five master references FIRST and never lose them:
+       player, matrix_weaver, bg_grove, compass, and one full material
+       family. Everything afterwards gets checked against those five.
+    2. Stage every file as stage_<id>_v<n>.png. Only rename and move it
+       into assets/ after it passes the Section 0.7 readability test.
+    3. Never let a placeholder block you. The game runs with zero art.
+       Draw in the order above and it is playable at every single step.
+════════════════════════════════════════════════════════════════════════
+
+
+
+
+════════════════════════════════════════════════════════════════════════
+        MATH BATTLEGROUNDS — ART MANIFEST v4.5 (AUXILIARY)
+        NEW ASSETS ONLY. The v5.0 manifest remains authoritative.
+════════════════════════════════════════════════════════════════════════
+  DELTA:  +14 assets   (406 -> 420)
+  Nothing in the v5.0 manifest is cancelled, renamed or resized.
+════════════════════════════════════════════════════════════════════════
+
+A.  ENTITIES  —  2 new sprite sets        assets/entities/
+────────────────────────────────────────────────────────────────────────
+  bio_fish_idle_*.png        225 x 185
+      BIOLUMINOUS FISH.  A deep-bodied reef fish whose flanks carry
+      rows of luminous cyan and violet photophores arranged in a
+      smooth rising-and-falling curve, like a plotted line drawn
+      along its side. Dark indigo scales that read almost black
+      until the light passes over them. Large calm eye with a bright
+      ring. Fins trailing faint particulate glow.
+      POSE: suspended mid-water, angled slightly nose-down toward
+      the LEFT, fins spread, drifting rather than swimming hard.
+      NOTE: this is the friendliest-looking enemy of the sea acts.
+      Beautiful, not threatening. Its threat is that it is BRIGHT.
+
+  sailor_idle_*.png          210 x 235
+      CONNIVING SAILOR.  A weathered islander in a rolled-sleeve
+      striped shirt, canvas trousers and a faded cap, one hand
+      extended palm-up offering a small wager, the other tucked
+      behind the back. Deeply tanned, laugh lines, a grin that is
+      entirely friendly and entirely untrustworthy. A worn leather
+      dice cup at the belt and a coil of rope over one shoulder.
+      Faint luminous probability arcs hover above the offered palm —
+      three or four translucent curved paths, only one of them lit.
+      POSE: leaning forward slightly, weight on the front foot,
+      turned toward the LEFT.
+      NOTE: comedic and charming, never criminal or menacing. He is
+      the sea-act counterpart to the Casino Cheater, and they should
+      read as the same KIND of person a decade apart.
+      NO money, NO gambling chips, NO playing cards in the design.
+
+B.  BACKGROUND  —  1 new file             assets/backgrounds/
+────────────────────────────────────────────────────────────────────────
+  bg_sparkleseaside.png      1120 x 640   OPAQUE
+      SPARKLING SEASIDE.  Night. A shallow curving bay where every
+      wave breaking on the sand ignites into cold blue-white light,
+      and each footprint-sized disturbance in the wet sand glows and
+      slowly fades. The water is near-black, the foam line is
+      brilliant. A dark headland at the far left, low dunes at the
+      far right. Above, a deep indigo sky with visible stars and a
+      faint band of the milky way — but the BRIGHTEST light in the
+      frame comes from the water, not the sky.
+      COMPOSITION LAW (as all 48): quiet lower third and quiet exact
+      centre for the UI; the drama lives in the upper-left headland
+      and the upper-right surf line. Ground plane is firm wet sand
+      running across the lower portion.
+      ATMOSPHERE: drifting motes of blue light lifting off the
+      breaking waves, ready to animate.
+      PALETTE NOTE: this is the single most saturated cyan
+      background in the game. Let it be. Everything around it in the
+      progression (Trinity Isles, Trinity Seaside) is warm, so this
+      one stage should feel like stepping into a different key.
+
+C.  PREVIEW  —  1 new file                assets/previews/
+────────────────────────────────────────────────────────────────────────
+  sparkleseaside.png         610 x 214    OPAQUE
+      The same bay from an elevated three-quarter vantage, showing
+      the full curve of the shoreline as an unbroken ribbon of cold
+      light against black water and dark sand. Identical palette and
+      lighting to the background. No characters.
+
+D.  MATERIAL ICONS  —  10 new files       assets/items/
+────────────────────────────────────────────────────────────────────────
+  All 52 x 52, transparent, locked three-quarter view from ~30
+  degrees above, key light upper LEFT. Bold chunky silhouettes — no
+  hairline detail survives the 20x downscale. Draw tier 4 first,
+  then derive 3, 2 and 1 as progressive damage states.
+
+  PEARL FAMILY    (silhouette: a rounded ovoid, slightly off-round)
+    pearl_1.png   1*  SMOOTH SEAROCK
+                      A grey-blue pebble worn perfectly smooth, matte,
+                      with one damp highlight. Barely a hint of nacre.
+    pearl_2.png   2*  WHITE PEARL
+                      A small true pearl, soft white with a pale cyan
+                      sheen, one crisp specular point.
+    pearl_3.png   3*  CRYSTALLIZED PEARL
+                      Larger, with visible faceted crystal structure
+                      breaking through the nacre surface in angular
+                      planes. Violet-white, faintly luminous.
+    pearl_4.png   4*  HANADAMA PEARL
+                      Flawless, large, deep lustre with a visible
+                      concentric bloom of light under the surface.
+                      Warm gold-white core, cool rim. The finest
+                      object in the sea acts.
+
+  SEA SPARKLE FAMILY  (silhouette: a vessel, growing in scale)
+    noct_1.png    1*  DINOFLAGELLATE SPECIMEN
+                      A small glass slide or vial holding a single
+                      speck that emits one tiny cold flash. Mostly
+                      clear glass, one bright point.
+    noct_2.png    2*  BIOLUMINOUS DISH
+                      A shallow petri dish of dark water with a
+                      luminous cyan swirl rotating in it, brightest
+                      along the stirred edge.
+    noct_3.png    3*  BOTTLE OF SEA SPARKLE
+                      A corked bottle of dark seawater full of
+                      suspended blue light, brighter near the base,
+                      with a few motes rising.
+    noct_4.png    4*  NOCTILUCA BLOOM
+                      A large sealed jar that contains an entire
+                      miniature glowing shoreline — a curve of cold
+                      light against dark water, visibly in motion.
+                      It should read as containing a WHOLE PLACE.
+
+  SPECIALS        (no damage tiers; richer than anything above)
+    sp_seamemory.png      MEMORY OF SEA
+                      A single suspended droplet of dark water, held
+                      in an ornate silver-and-nacre cradle, with an
+                      entire tide visible turning inside it — a curve
+                      of cold light, a pearl's bloom, and a green
+                      copper glint, all at once. Cool cyan and pale
+                      gold. Serene rather than powerful.
+    sp_worldessence.png   ESSENCE OF THE WORLD
+                      THE MOST IMPORTANT NEW ICON. A vessel of
+                      absolutely colourless, absolutely still
+                      substance, held in a dark angular frame, with
+                      the faintest possible suggestion of everything
+                      else in the game reflected in it — a hint of
+                      prismatic edge, a hint of star, a hint of tide.
+                      It should look OLDER and QUIETER than the
+                      Demonic Essence, which it is a refinement of.
+                      Deep neutral greys with a single cold highlight.
+                      Restraint is the whole design.
+
+E.  NOTHING ELSE CHANGED
+────────────────────────────────────────────────────────────────────────
+  No new buttons. No new gear, weapon or accessory icons — every
+  v4.5 item change was a rename, a stat change or a recipe change,
+  and all of them reuse existing icon ids.
+  The Cave Dweller's duel is entirely procedural: the amber rival bar
+  is drawn by the engine. No new art is required for it.
+  Attack and damage beams remain procedural.
+
+F.  REVISED GRAND TOTAL
+────────────────────────────────────────────────────────────────────────
+  Entity sprite sets ........  75   (+2)
+  Backgrounds ...............  49   (+1)
+  Previews ..................  49   (+1)
+  Mascot portrait ...........   1
+  Logo ......................   1
+  Impact FX set .............   1
+  Gear and potion icons ..... 154
+  Material icons ............  66   (+10)
+  Buttons ...................  24
+  ------------------------------------------------------------
+  DISTINCT ASSETS ........... 420
+  With the 9-frame animation spec, ~1,078 individual files.
+
+G.  WHERE THESE FIT IN THE DRAWING ORDER
+────────────────────────────────────────────────────────────────────────
+  Nothing here belongs in Tier 1 or Tier 2. Place them in:
+    TIER 3 (economy)  the 10 material icons — they slot straight
+                      into the existing 12-family workflow, and the
+                      pearl family in particular is the easiest
+                      four-tier set in the game to draw.
+    TIER 4 (world)    bg_sparkleseaside + its preview + the two new
+                      enemies, drawn together as one complete region
+                      alongside Trinity Isles and Trinity Seaside.
+════════════════════════════════════════════════════════════════════════

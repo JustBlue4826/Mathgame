@@ -1,0 +1,331 @@
+{
+ "player": {
+  "name": "Solver",
+  "level": 16,
+  "xp": 6422,
+  "xp_next": 8975,
+  "base_max_hp": 126,
+  "hp": 156,
+  "base_atk": 32,
+  "base_dfn": 15,
+  "base_crit": 0.0,
+  "gold": 3602,
+  "inventory": {
+   "prob_3": 1,
+   "elixir_s": 2,
+   "prin_1": 4,
+   "vec_1": 6,
+   "vec_3": 4,
+   "prin_3": 5,
+   "vec_2": 4,
+   "anti_1": 9,
+   "ach_1": 10,
+   "ach_4": 3,
+   "anti_3": 5,
+   "ach_2": 11,
+   "mag_3": 3,
+   "prin_2": 1,
+   "mag_2": 2,
+   "mag_4": 2,
+   "chr_2": 4,
+   "prob_2": 19,
+   "chr_1": 17,
+   "nim_3": 2,
+   "nim_2": 4,
+   "nim_1": 6,
+   "ach_3": 1,
+   "march_1": 7,
+   "zeroring": 1,
+   "prism": 1,
+   "seal": 1,
+   "sliderule": 1,
+   "anti_2": 8,
+   "win_3": 1,
+   "star_1": 15,
+   "star_2": 7,
+   "star_3": 4,
+   "chr_4": 1,
+   "elixir_l": 8,
+   "slimegel": 1,
+   "ward": 1,
+   "win_1": 7,
+   "win_2": 4,
+   "cosmicscales": 1,
+   "prob_1": 16,
+   "march_3": 1,
+   "setdevotee": 1,
+   "penny_1": 9,
+   "tropicalsuit": 1,
+   "penny_2": 5,
+   "march_2": 3
+  },
+  "weapon": "sliderule",
+  "gear1": "cosmicscales",
+  "gear2": "tropicalsuit",
+  "acc1": "zeroring",
+  "acc2": "prism",
+  "acc3": "seal",
+  "stage_diff": {
+   "grove": 3,
+   "marsh": 1,
+   "gamebar_night": 1,
+   "vault": 3,
+   "court": 2,
+   "warrens": 3,
+   "hollow": 3,
+   "citygate": 2,
+   "towncenter": 3,
+   "void": 3,
+   "dunes": 2,
+   "belfry": 3,
+   "townmarket": 3,
+   "riemann_base": 3,
+   "ruins_jungle": 2,
+   "spiral": 3
+  },
+  "pending": [],
+  "combo": 0,
+  "time_item": 0.0,
+  "time_charges": 0,
+  "easy_amt": 0,
+  "easy_charges": 0,
+  "power_next": false,
+  "shield": false,
+  "revive_used": false,
+  "batk_mult": 1.0,
+  "btime": 0.0,
+  "bgold": 0.0,
+  "bdrop": 0.0
+ },
+ "records": {
+  "battles": 78,
+  "wins": 73,
+  "losses": 5,
+  "fled": 5,
+  "seen": 1508,
+  "correct": 1242,
+  "streak": 1,
+  "best_streak": 61,
+  "total_time": 6521.1653999999,
+  "fastest": 0.08300000000000551,
+  "damage_dealt": 60479,
+  "damage_taken": 1696,
+  "gold_earned": 22890,
+  "best_combo": 30,
+  "kinds": {
+   "arith": {
+    "seen": 831,
+    "correct": 749,
+    "time": 1834.7749999999737
+   },
+   "chain": {
+    "seen": 33,
+    "correct": 25,
+    "time": 202.89899999999324
+   },
+   "rapid": {
+    "seen": 53,
+    "correct": 27,
+    "time": 240.2370000000003
+   },
+   "seq": {
+    "seen": 45,
+    "correct": 24,
+    "time": 385.207999999984
+   },
+   "algebra": {
+    "seen": 60,
+    "correct": 47,
+    "time": 386.1899999999806
+   },
+   "simul": {
+    "seen": 28,
+    "correct": 14,
+    "time": 378.29199999999196
+   },
+   "matrix": {
+    "seen": 65,
+    "correct": 55,
+    "time": 410.1779999999802
+   },
+   "absval": {
+    "seen": 26,
+    "correct": 21,
+    "time": 183.32899999999256
+   },
+   "logic": {
+    "seen": 28,
+    "correct": 16,
+    "time": 174.08199999999312
+   },
+   "truth": {
+    "seen": 19,
+    "correct": 18,
+    "time": 76.40299999999534
+   },
+   "pattern": {
+    "seen": 24,
+    "correct": 20,
+    "time": 90.58799999999803
+   },
+   "compare": {
+    "seen": 26,
+    "correct": 23,
+    "time": 80.41599999999997
+   },
+   "estimate": {
+    "seen": 13,
+    "correct": 8,
+    "time": 108.4679999999953
+   },
+   "flash": {
+    "seen": 22,
+    "correct": 15,
+    "time": 81.40699999999875
+   },
+   "volley": {
+    "seen": 65,
+    "correct": 57,
+    "time": 148.3974000000009
+   },
+   "logicprop": {
+    "seen": 38,
+    "correct": 35,
+    "time": 160.8660000000058
+   },
+   "statement": {
+    "seen": 0,
+    "correct": 0,
+    "time": 0.0
+   },
+   "settheory": {
+    "seen": 0,
+    "correct": 0,
+    "time": 0.0
+   },
+   "complex": {
+    "seen": 40,
+    "correct": 29,
+    "time": 313.55100000000596
+   },
+   "geometry": {
+    "seen": 20,
+    "correct": 15,
+    "time": 271.1690000000069
+   },
+   "conic": {
+    "seen": 36,
+    "correct": 25,
+    "time": 319.62599999998383
+   },
+   "waves": {
+    "seen": 0,
+    "correct": 0,
+    "time": 0.0
+   },
+   "energy": {
+    "seen": 28,
+    "correct": 11,
+    "time": 602.5600000000171
+   },
+   "moles": {
+    "seen": 8,
+    "correct": 8,
+    "time": 72.52400000000253
+   },
+   "functions": {
+    "seen": 0,
+    "correct": 0,
+    "time": 0.0
+   },
+   "exponential": {
+    "seen": 0,
+    "correct": 0,
+    "time": 0.0
+   },
+   "logarithm": {
+    "seen": 0,
+    "correct": 0,
+    "time": 0.0
+   },
+   "limits": {
+    "seen": 0,
+    "correct": 0,
+    "time": 0.0
+   },
+   "continuity": {
+    "seen": 0,
+    "correct": 0,
+    "time": 0.0
+   },
+   "calculus": {
+    "seen": 0,
+    "correct": 0,
+    "time": 0.0
+   },
+   "integral": {
+    "seen": 0,
+    "correct": 0,
+    "time": 0.0
+   },
+   "byparts": {
+    "seen": 0,
+    "correct": 0,
+    "time": 0.0
+   },
+   "probability": {
+    "seen": 0,
+    "correct": 0,
+    "time": 0.0
+   },
+   "cards": {
+    "seen": 0,
+    "correct": 0,
+    "time": 0.0
+   },
+   "syllogism": {
+    "seen": 0,
+    "correct": 0,
+    "time": 0.0
+   },
+   "relations": {
+    "seen": 0,
+    "correct": 0,
+    "time": 0.0
+   }
+  },
+  "clears": {
+   "grove": 15,
+   "warrens": 11,
+   "belfry": 2,
+   "hollow": 5,
+   "spiral": 2,
+   "foundry": 1,
+   "citygate": 3,
+   "vault": 5,
+   "court": 2,
+   "towncenter": 3,
+   "athenaeum": 4,
+   "void": 5,
+   "dunes": 2,
+   "townmarket": 3,
+   "riemann_base": 3,
+   "riemann_summit": 1,
+   "ruins_boreal": 2,
+   "ruins_temperate": 1,
+   "ruins_jungle": 2,
+   "ruins_desert": 1
+  }
+ },
+ "opts": {
+  "time_scale": 1.0,
+  "mc_chance": 0.22,
+  "practice": {
+   "kind": "drill_sub",
+   "diff": 4,
+   "count": 30,
+   "tmul": 0.75
+  },
+  "trans_scale": 1.0
+ }
+}

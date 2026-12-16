@@ -1,0 +1,5 @@
+# game runtime
+pygame-ce==2.5.7
+
+# art_src/ sprite renderer only (not needed to play):
+#   pycairo numpy pillow scipy
