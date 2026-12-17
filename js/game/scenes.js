@@ -302,7 +302,7 @@ class SelectionScene extends Scene {
     preview(st) {
         const self = this;
         if (!py.contains(self._preview_cache, py.get(st, "id"))) {
-            py.setitem(self._preview_cache, py.get(st, "id"), load_image(py.fmt("%s/%s.png", [PREVIEW_DIR, py.get(st, "id")], true), [RIGHT_W - 28, 200], py.get(st, "name"), [30, 30, 52]));
+            py.setitem(self._preview_cache, py.get(st, "id"), load_image(py.fmt("%s/%s.png", [PREVIEW_DIR, py.or(py.get(st, "zone"), () => py.get(st, "id"))], true), [RIGHT_W - 28, 200], py.get(st, "name"), [30, 30, 52]));
         }
         return py.get(self._preview_cache, py.get(st, "id"));
     }
@@ -1845,7 +1845,7 @@ class PracticeScene extends Scene {
         self.g = g;
         self.stage = stage;
         self.toast = new Toast();
-        self.art = load_image(py.fmt("%s/%s.png", [PREVIEW_DIR, py.get(stage, "id")], true), [RIGHT_W - 28, 200], py.get(stage, "name"), [34, 28, 56]);
+        self.art = load_image(py.fmt("%s/%s.png", [PREVIEW_DIR, py.or(py.get(stage, "zone"), () => py.get(stage, "id"))], true), [RIGHT_W - 28, 200], py.get(stage, "name"), [34, 28, 56]);
         cfg = problems.practice_cfg(g.practice);
         w = LEFT_W - 40;
         y = py.range(4).map((k) => self.FIELD_Y + k * self.FIELD_STEP);
