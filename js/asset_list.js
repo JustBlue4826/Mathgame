@@ -10,3 +10,10 @@
 // ============================================================
 const ASSET_LIST = [
 ];
+
+// Font files the game may use. assets/fonts/zh-cn.ttf is settings' FONT_NAME:
+// when it loads, all game text uses it; when it's missing, the bundled
+// DejaVu Sans Mono is used instead.
+const FONT_LIST = [
+    "assets/fonts/zh-cn.ttf",
+];

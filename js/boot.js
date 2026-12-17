@@ -207,6 +207,23 @@
         })));
     }
 
+    // the game's own font (settings FONT_NAME). If the file isn't there,
+    // the game keeps the bundled monospace font, like the Python version did.
+    async function loadFontFiles() {
+        const list = (typeof FONT_LIST !== "undefined") ? FONT_LIST : [];
+        await Promise.all(list.map(async (path, i) => {
+            try {
+                const fam = "GameFile" + i;
+                const face = new FontFace(fam, "url(" + JSON.stringify(path) + ")");
+                await face.load();
+                document.fonts.add(face);
+                const key = path.replace(/^\.\//, "");
+                pygame.__fontFiles.set(key, fam);
+                py.assetFiles.add(key);
+            } catch (e) { /* missing or unreadable: keep the default font */ }
+        }));
+    }
+
     // ---- start -------------------------------------------------------
     async function start() {
         try {
@@ -217,7 +234,7 @@
                 ]);
             }
         } catch (e) { /* fall back to the system monospace font */ }
-        await loadAssets();
+        await Promise.all([loadAssets(), loadFontFiles()]);
         stage.classList.add("ready");
         py.runMain("main");
     }

@@ -170,10 +170,10 @@ function measureCtx() {
 }
 
 class Font {
-    constructor(size, bold) {
+    constructor(size, bold, family) {
         this.px = Math.max(1, Math.round(size));
         this.bold = !!bold;
-        this.css = (this.bold ? "bold " : "") + this.px + "px " + pygame.FONT_FAMILY;
+        this.css = (this.bold ? "bold " : "") + this.px + "px " + (family || pygame.FONT_FAMILY);
         const ctx = measureCtx();
         ctx.font = this.css;
         const m = ctx.measureText("Hg");
@@ -205,16 +205,22 @@ class Font {
     }
 }
 const __fontCache = new Map();
-function getFont(size, bold) {
-    const key = Math.round(size) + (bold ? "b" : "");
+function getFont(size, bold, family) {
+    const key = Math.round(size) + (bold ? "b" : "") + (family || "");
     let f = __fontCache.get(key);
-    if (!f) { f = new Font(size, bold); __fontCache.set(key, f); }
+    if (!f) { f = new Font(size, bold, family); __fontCache.set(key, f); }
     return f;
 }
+// font files that boot.js loaded, by path -> CSS family name
+pygame.__fontFiles = new Map();
 pygame.font = {
     init() { return null; },
     SysFont(name, size, bold, italic) { return getFont(size, bold); },
-    Font(file, size) { return getFont(size, false); },
+    Font(file, size) {
+        const key = String(file).replace(/\\/g, "/").replace(/^\.\//, "");
+        const fam = pygame.__fontFiles.get(key);
+        return getFont(size, false, fam ? '"' + fam + '", ' + pygame.FONT_FAMILY : null);
+    },
 };
 
 // ---- surfaces -----------------------------------------------------------
