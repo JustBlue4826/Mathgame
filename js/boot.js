@@ -197,7 +197,8 @@
         return Promise.all(list.map((path) => new Promise((resolve) => {
             const img = new Image();
             img.onload = () => {
-                const key = path.replace(/^\.\//, "");
+                // x.webp is registered as x.png: the game's paths say .png
+                const key = path.replace(/^\.\//, "").replace(/\.webp$/, ".png");
                 pygame.__images.set(key, img);
                 py.assetFiles.add(key);
                 resolve();
